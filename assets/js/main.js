@@ -442,10 +442,12 @@
     };
     $$('.door').forEach(function (door) {
       var cfg = DOOR[door.getAttribute('data-door')], box = $('.door-pic', door), i = 0, timer = null;
-      var imgs = cfg.pics.map(function (src, k) { var im = doc.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = src; if (!k) im.className = 'on'; box.appendChild(im); return im; });
+      function small(p, w) { return p.replace(/\/([^\/]+)\.jpg$/, '/s/$1-' + w + '.jpg'); }
+      function feed(im) { if (im._src) { im.srcset = small(im._src, 320) + ' 320w, ' + small(im._src, 720) + ' 720w'; im.src = small(im._src, 720); im._src = null; } }
+      var imgs = cfg.pics.map(function (src, k) { var im = doc.createElement('img'); im.alt = ''; im.decoding = 'async'; im.sizes = '(max-width:640px) 120px, (max-width:1100px) 46vw, 600px'; im._src = src; if (!k) { im.className = 'on'; feed(im); } box.appendChild(im); return im; });
       lab(function () { $('.door-c', door).textContent = cfg.line(); });
       function next() { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }
-      function start(ms) { if (reduce || timer || imgs.length < 2) return; next(); timer = setInterval(next, ms); }
+      function start(ms) { if (reduce || timer || imgs.length < 2) return; imgs.forEach(feed); next(); timer = setInterval(next, ms); }
       function stop() { clearInterval(timer); timer = null; }
       if (fine) {
         door.addEventListener('pointerenter', function () { start(1100); }); door.addEventListener('pointerleave', stop);
