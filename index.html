@@ -15,12 +15,12 @@
   <meta name="description" content="EMHEMAD BLHOOD directs AI ads and films, edits long videos for YouTube channels, and edits and animates films for brands and events. Editing since 2019.">
   <meta name="theme-color" content="#0B0B0C">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23D1FE17%27 stroke=%27%23131517%27 stroke-width=%273%27/%3E%3C/svg%3E">
-  <script>document.documentElement.classList.replace('no-js','js');if(/[?&]motion=1(?:&|$)/.test(location.search))document.documentElement.classList.add('force-motion');/* the page always opens at the top: drop a #section from the link before the browser jumps to it */if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);</script>
+  <script>document.documentElement.classList.replace('no-js','js');if(/[?&]motion=1(?:&|$)/.test(location.search))document.documentElement.classList.add('force-motion');/* the page always opens at the top: drop a #section from the link before the browser jumps to it */if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);try{if(localStorage.getItem('lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
   <link rel="preload" as="image" href="assets/frames/f_035.jpg">
-  <link rel="stylesheet" href="assets/css/style.css?v=32">
+  <link rel="stylesheet" href="assets/css/style.css?v=33">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -43,6 +43,7 @@
   <div class="ld-panel ld-bottom" aria-hidden="true"></div>
   <p class="ld-word" aria-hidden="true">EMHEMAD BLHOOD</p>
   <button class="ld-skip" type="button" id="loaderSkip"><span class="t" data-en="Skip" data-ar="تخطّي">Skip</span></button>
+  <script>try{if(localStorage.getItem('lang')==='ar'){var s=document.querySelector('#loaderSkip .t');if(s)s.textContent=s.getAttribute('data-ar');}}catch(e){}</script>
   <div class="ld-bar" aria-hidden="true"><i></i></div>
   <p class="ld-count" aria-hidden="true" dir="ltr"><span id="loaderNum">000</span></p>
   <span class="sr-only" id="loaderSr">Loading</span>
@@ -132,7 +133,7 @@
         </a></li>
       </ol>
       <div class="doors-ch">
-        <p class="doors-ch-h"><span class="t" data-en="Channels I edited for" data-ar="قنوات عملتُ في مونتاجها">Channels I edited for</span><a class="doors-more" id="doorsMore" href="#youtube"></a></p>
+        <p class="doors-ch-h"><span class="t" data-en="Channels I edited for" data-ar="قنوات عملتُ في مونتاجها">Channels I edited for</span><a class="doors-more" id="doorsMore" href="#channels"></a></p>
         <div class="doors-ch-row" id="doorsCh"></div>
         <p class="yt-read" data-yt-read="subs"></p>
       </div>
@@ -154,7 +155,7 @@
         <p class="intro reveal"><span class="t" data-en="The palette came from the set itself: the dark studio, his lime jacket, her peach one, the cream of her hijab. Pick a colour." data-ar="أُخذت الألوان من موقع التصوير نفسه: الاستوديو المعتم، وسترته الليمونية، وسترتها الخوخية، وحجابها الكريمي. اختر لونًا.">The palette came from the set itself: the dark studio, his lime jacket, her peach one, the cream of her hijab. Pick a colour.</span></p>
         <p class="tag reveal"><span class="t" data-en="Product film · own project" data-ar="فيلم منتج · مشروع شخصي">Product film · own project</span></p>
         <div class="swatches reveal" id="swatches" role="group" aria-label="Colours" data-aria-en="Colours" data-aria-ar="الألوان"></div>
-        <p class="note" id="plateNote" aria-live="polite"><span class="t" data-en="Press a colour again to copy its code." data-ar="اضغط اللون مجددًا لنسخ رمزه.">Press a colour again to copy its code.</span></p>
+        <p class="note" id="plateNote" aria-live="polite"><span class="t" data-en="Press a colour again to copy its code." data-ar="اضغط على اللون مرة أخرى لنسخ رمزه.">Press a colour again to copy its code.</span></p>
       </div>
       <figure class="plate-still media reveal-img" id="plateStill">
         <img src="assets/sheets/thumbs/jacket-flag.jpg" alt="Macro of the flag patch on the lime jacket" data-alt-ar="رقعة العلم على السترة الليمونية عن قرب" width="540" height="960" loading="lazy" decoding="async">
@@ -177,7 +178,7 @@
       <p class="intro reveal" data-yt-intro></p>
       <div class="yt-lead" id="ytLead"></div>
       <div class="film-grid g-yt" id="ytGrid"></div>
-      <h3 class="grp-h"><span class="t" data-en="The channels" data-ar="القنوات">The channels</span></h3>
+      <h3 class="grp-h" id="channels"><span class="t" data-en="The channels" data-ar="القنوات">The channels</span></h3>
       <div class="yt-channels yt-board" id="ytBoard"></div>
       <p class="yt-read" data-yt-read></p>
     </div>
@@ -216,7 +217,7 @@
     <div class="wrap split2 rev">
       <div class="col-text">
         <h2 id="jk2Title" class="h2 split" data-split><span class="t" data-en="Cast before the camera." data-ar="الشخصيات قبل التصوير.">Cast before the camera.</span></h2>
-        <p class="intro reveal"><span class="t" data-en="He wears lime, she wears peach. Faces, clothes and colours were fixed on sheets, so they hold in every frame." data-ar="هو بالليموني وهي بالخوخي. ثبّتنا الوجوه والملابس والألوان على أوراق التصميم، فتبقى كما هي في كل إطار.">He wears lime, she wears peach. Faces, clothes and colours were fixed on sheets, so they hold in every frame.</span></p>
+        <p class="intro reveal"><span class="t" data-en="He wears lime, she wears peach. Faces, clothes and colours were fixed on sheets, so they hold in every frame." data-ar="هو بالليموني وهي بالخوخي. ثبّتُّ الوجوه والملابس والألوان على أوراق التصميم، فتبقى كما هي في كل إطار.">He wears lime, she wears peach. Faces, clothes and colours were fixed on sheets, so they hold in every frame.</span></p>
         <div class="switches reveal">
           <div class="sw-group" role="group" aria-label="Him" data-aria-en="Him" data-aria-ar="هو"><span class="sw-label"><span class="t" data-en="Him" data-ar="هو">Him</span></span>
             <button type="button" class="chip on" data-fig="boy" data-view="front" aria-pressed="true"><span class="t" data-en="Front" data-ar="أمامي">Front</span></button>
@@ -307,7 +308,7 @@
   <section class="chap craft" id="craft" data-theme="charcoal" aria-labelledby="craftTitle">
     <div class="wrap">
       <h2 id="craftTitle" class="h2 split" data-split><span class="t" data-en="Sound you can see." data-ar="صوتٌ تراه.">Sound you can see.</span></h2>
-      <p class="intro reveal"><span class="t" data-en="A car film with no music. Every whoosh, hit and click was placed by hand. Press play and follow the timeline." data-ar="فيلم سيارات بلا موسيقى. كل صوت فيه، من الووش إلى الضربات والنقرات، وُضع يدويًا. شغّله وتابع الخط الزمني.">A car film with no music. Every whoosh, hit and click was placed by hand. Press play and follow the timeline.</span></p>
+      <p class="intro reveal"><span class="t" data-en="A car film with no music. Every whoosh, hit and click was placed by hand. Press play and follow the timeline." data-ar="فيلم سيارات بلا موسيقى. كل صوت فيه، من أصوات الحركة السريعة إلى الضربات والنقرات، وُضع يدويًا. شغّله وتابع الخط الزمني.">A car film with no music. Every whoosh, hit and click was placed by hand. Press play and follow the timeline.</span></p>
       <ul class="cr-stats reveal">
         <li><b dir="ltr">21</b> <span class="t" data-en="seconds" data-ar="ثانية">seconds</span></li>
         <li><b dir="ltr">57</b> <span class="t" data-en="sounds" data-ar="صوتًا">sounds</span></li>
@@ -331,7 +332,7 @@
           </div>
         </div>
         <div class="cr-legend" role="group" aria-label="Kinds of sound" data-aria-en="Kinds of sound" data-aria-ar="أنواع الأصوات"></div>
-        <p class="cr-hint"><span class="t" data-en="Click the timeline to jump, drag to scrub. Press a colour to see one kind of sound. Orange marks on V1 are one-frame flash cuts." data-ar="اضغط على الخط الزمني للانتقال إلى أي لحظة، واسحب للتقديم والترجيع. اضغط على لون لترى نوعًا واحدًا من الأصوات. العلامات البرتقالية على مسار الصورة قطعات فلاش طولها كادر واحد.">Click the timeline to jump, drag to scrub. Press a colour to see one kind of sound. Orange marks on V1 are one-frame flash cuts.</span></p>
+        <p class="cr-hint"><span class="t hint-fine" data-en="Click the timeline to jump, drag to scrub. Press a colour to see one kind of sound. Orange marks on the picture track are one-frame flash cuts." data-ar="اضغط على الخط الزمني للانتقال إلى أي لحظة، واسحب للتقديم والترجيع. اضغط على لون لترى نوعًا واحدًا من الأصوات. العلامات البرتقالية على مسار الصورة ومضات سريعة، طول كلٍّ منها إطار واحد.">Click the timeline to jump, drag to scrub. Press a colour to see one kind of sound. Orange marks on the picture track are one-frame flash cuts.</span><span class="t hint-touch" data-en="Tap the timeline to jump. Press a colour to see one kind of sound. Orange marks on the picture track are one-frame flash cuts." data-ar="اضغط على الخط الزمني للانتقال إلى أي لحظة. اضغط على لون لترى نوعًا واحدًا من الأصوات. العلامات البرتقالية على مسار الصورة ومضات سريعة، طول كلٍّ منها إطار واحد.">Tap the timeline to jump. Press a colour to see one kind of sound. Orange marks on the picture track are one-frame flash cuts.</span></p>
       </div>
     </div>
   </section>
@@ -341,7 +342,7 @@
       <div class="col-text">
         <h2 id="vfxTitle" class="h2 split" data-split><span class="t" data-en="Your footage, finished." data-ar="لقطاتك، بلمستها الأخيرة.">Your footage, finished.</span></h2>
         <p class="intro reveal"><span class="t" data-en="Real footage on one side, the same take after VFX on the other. Drag to compare; both play in sync." data-ar="اللقطة الأصلية على جانب، ونفسها بعد المؤثرات على الجانب الآخر. اسحب للمقارنة، فالمقطعان يُعرضان معًا في اللحظة نفسها.">Real footage on one side, the same take after VFX on the other. Drag to compare; both play in sync.</span></p>
-        <button type="button" class="chip" id="vfxPlay" aria-pressed="true"><span class="t" data-en="Pause" data-ar="إيقاف">Pause</span></button>
+        <button type="button" class="chip" id="vfxPlay" aria-pressed="true"><span class="t" data-en="Pause" data-ar="إيقاف مؤقت">Pause</span></button>
       </div>
       <div class="cmp vcmp media curtain-in" id="vcmp" dir="ltr" style="--p:50%" data-cursor="Drag" data-cursor-ar="اسحب">
         <video class="side raw" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture poster="assets/projects/vfx/hand-original.jpg"></video>
@@ -357,7 +358,7 @@
     <div class="wrap split2 al-top">
       <div class="col-text">
         <h2 id="makeTitle" class="h2 split" data-split><span class="t" data-en="What I make." data-ar="ما أصنعه.">What I make.</span></h2>
-        <p class="intro reveal"><span class="t" data-en="The work I take on. Also: ad variations for testing, and a monthly partnership." data-ar="الأعمال التي أقبلها. وأيضًا: نسخ متعددة من الإعلان للاختبار، وشراكة شهرية.">The work I take on. Also: ad variations for testing, and a monthly partnership.</span></p>
+        <p class="intro reveal"><span class="t" data-en="The work I take on. Also: ad variations for testing, and a monthly partnership." data-ar="هذه الأعمال التي أقبلها، وأقدّم معها أيضًا نسخًا متعددة من الإعلان للاختبار، وشراكة شهرية.">The work I take on. Also: ad variations for testing, and a monthly partnership.</span></p>
         <ul class="specs reveal" aria-label="Specs" data-aria-en="Specs" data-aria-ar="المواصفات">
         <li><b dir="ltr">9:16 · 16:9 · 1:1</b><span><span class="t" data-en="Formats" data-ar="المقاسات">Formats</span></span></li>
         <li><b><span class="t" data-en="Up to 4K" data-ar="حتى 4K">Up to 4K</span></b><span><span class="t" data-en="Delivery" data-ar="التسليم">Delivery</span></span></li>
@@ -367,9 +368,9 @@
       </ul>
       </div>
       <ul class="services">
-        <li class="reveal"><h3><span class="t" data-en="AI brand and product ads" data-ar="إعلانات بالذكاء الاصطناعي للعلامات والمنتجات">AI brand and product ads</span></h3><p><span class="t" data-en="Fashion, food, finance and cars. Short formats with voice-over, in your brand’s style." data-ar="أزياء وأطعمة وخدمات مالية وسيارات. صيغ قصيرة بتعليق صوتي، وبأسلوب علامتك.">Fashion, food, finance and cars. Short formats with voice-over, in your brand’s style.</span></p></li>
+        <li class="reveal"><h3><span class="t" data-en="AI brand and product ads" data-ar="إعلانات بالذكاء الاصطناعي للعلامات والمنتجات">AI brand and product ads</span></h3><p><span class="t" data-en="Fashion, food, finance and cars. Short formats with voice-over, in your brand’s style." data-ar="أزياء وأطعمة وخدمات مالية وسيارات. إعلانات قصيرة بتعليق صوتي، وبأسلوب علامتك.">Fashion, food, finance and cars. Short formats with voice-over, in your brand’s style.</span></p></li>
         <li class="reveal"><h3><span class="t" data-en="YouTube editing" data-ar="مونتاج يوتيوب">YouTube editing</span></h3><p><span class="t" data-en="Long videos for creators’ channels, cut from your recordings." data-ar="فيديوهات طويلة لقنوات صنّاع المحتوى، تُمنتَج من تسجيلاتك.">Long videos for creators’ channels, cut from your recordings.</span></p></li>
-        <li class="reveal"><h3><span class="t" data-en="Short documentaries and brand films" data-ar="أفلام وثائقية وأفلام علامات تجارية">Short documentaries and brand films</span></h3><p><span class="t" data-en="A story, a voice and a finished cut, for launches and brand moments." data-ar="قصة وصوت ونسخة نهائية لإطلاقاتك ولحظات علامتك المهمة.">A story, a voice and a finished cut, for launches and brand moments.</span></p></li>
+        <li class="reveal"><h3><span class="t" data-en="Short documentaries and brand films" data-ar="أفلام وثائقية وأفلام علامات تجارية">Short documentaries and brand films</span></h3><p><span class="t" data-en="A story, a voice and a finished cut, for launches and brand moments." data-ar="قصة وصوت ونسخة نهائية لإطلاق منتجاتك ومناسبات علامتك المهمة.">A story, a voice and a finished cut, for launches and brand moments.</span></p></li>
         <li class="reveal"><h3><span class="t" data-en="Editing, sound and colour" data-ar="مونتاج وصوت وتلوين">Editing, sound and colour</span></h3><p><span class="t" data-en="For footage you shot: the cut, sound design without music, and the grade." data-ar="للقطات صوّرتها أنت: المونتاج، وتصميم صوتي بلا موسيقى، والتلوين.">For footage you shot: the cut, sound design without music, and the grade.</span></p></li>
         <li class="reveal"><a data-wa href="#start" class="btn primary"><span class="t" data-en="Start a project" data-ar="ابدأ مشروعك">Start a project</span></a></li>
       </ul>
@@ -385,8 +386,8 @@
       <form class="brief reveal" id="brief" novalidate>
         <fieldset><legend><span class="t" data-en="What do you need?" data-ar="ماذا تحتاج؟">What do you need?</span></legend>
           <div class="chips" data-name="type">
-            <button type="button" class="chip" aria-pressed="false" data-v-en="Ad" data-v-ar="إعلان"><span class="t" data-en="Ad" data-ar="إعلان">Ad</span></button>
-            <button type="button" class="chip" aria-pressed="false" data-v-en="Film" data-v-ar="فيلم"><span class="t" data-en="Film" data-ar="فيلم">Film</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-v-en="ad" data-v-ar="إعلان"><span class="t" data-en="Ad" data-ar="إعلان">Ad</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-v-en="film" data-v-ar="فيلم"><span class="t" data-en="Film" data-ar="فيلم">Film</span></button>
             <button type="button" class="chip" aria-pressed="false" data-v-en="edit for a YouTube video, from my footage" data-v-ar="مونتاج لفيديو يوتيوب من لقطاتي"><span class="t" data-en="YouTube video" data-ar="فيديو يوتيوب">YouTube video</span></button>
             <button type="button" class="chip" aria-pressed="false" data-v-en="edit, sound design and colour for my footage" data-v-ar="مونتاج وتصميم صوتي وتلوين للقطاتي"><span class="t" data-en="Edit + colour" data-ar="مونتاج وتلوين">Edit + colour</span></button>
             <button type="button" class="chip" aria-pressed="false" data-v-en="Not sure yet" data-v-ar="لم أقرر بعد"><span class="t" data-en="Not sure yet" data-ar="لم أقرر بعد">Not sure yet</span></button>
@@ -396,7 +397,7 @@
           <div class="chips" data-name="style">
             <button type="button" class="chip" aria-pressed="false" data-v-en="realistic" data-v-ar="واقعي"><span class="t" data-en="Realistic" data-ar="واقعي">Realistic</span></button>
             <button type="button" class="chip" aria-pressed="false" data-v-en="3D character" data-v-ar="شخصيات ثلاثية الأبعاد"><span class="t" data-en="3D character" data-ar="شخصيات ثلاثية الأبعاد">3D character</span></button>
-            <button type="button" class="chip" aria-pressed="false" data-v-en="paper-cut" data-v-ar="قص الورق"><span class="t" data-en="Paper-cut" data-ar="قص الورق">Paper-cut</span></button>
+            <button type="button" class="chip" aria-pressed="false" data-v-en="paper-cut" data-v-ar="كولاج ورقي"><span class="t" data-en="Paper-cut" data-ar="كولاج ورقي">Paper-cut</span></button>
             <button type="button" class="chip" aria-pressed="false" data-v-en="clean motion graphics" data-v-ar="موشن جرافيك بسيط"><span class="t" data-en="Clean motion" data-ar="موشن بسيط">Clean motion</span></button>
           </div>
         </fieldset>
@@ -434,7 +435,7 @@
             <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-v3"/></svg><p><b><span class="t" data-en="Nothing immodest." data-ar="بلا ابتذال.">Nothing immodest.</span></b> <span class="t" data-en="No work that shows women in an exposed or improper way, or uses them to sell." data-ar="لا أقدّم عملًا يُظهر المرأة بشكل فاضح أو غير لائق، ولا يستخدمها وسيلةً للبيع.">No work that shows women in an exposed or improper way, or uses them to sell.</span></p></li>
             <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-v4"/></svg><p><b><span class="t" data-en="Nothing forbidden." data-ar="بلا ترويج للمحرّمات.">Nothing forbidden.</span></b> <span class="t" data-en="No alcohol, gambling or similar products, and nothing aimed at vulnerable people." data-ar="لا خمور ولا قمار ولا ما يشبهها، ولا شيء موجّه إلى الفئات الضعيفة.">No alcohol, gambling or similar products, and nothing aimed at vulnerable people.</span></p></li>
           </ul>
-          <p class="values-end"><span class="t" data-en="Full respect to every people and culture. I say it kindly, and I hold to it." data-ar="كل الاحترام لجميع الشعوب والثقافات. أقولها بلطف، وألتزم بها بحزم.">Full respect to every people and culture. I say it kindly, and I hold to it.</span></p>
+          <p class="values-end"><span class="t" data-en="Full respect for all peoples and cultures. I say it gently, and I stand by it firmly." data-ar="كل الاحترام لجميع الشعوب والثقافات. أقولها بلطف، وألتزم بها بحزم.">Full respect for all peoples and cultures. I say it gently, and I stand by it firmly.</span></p>
         </div>
       </div>
     </div>
@@ -492,9 +493,9 @@
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/data.js?v=18"></script>
+<script src="assets/js/data.js?v=19"></script>
 <script src="assets/js/colour.js?v=9"></script>
 <script src="assets/js/media-manager.js?v=9"></script>
-<script src="assets/js/main.js?v=32"></script>
+<script src="assets/js/main.js?v=33"></script>
 </body>
 </html>

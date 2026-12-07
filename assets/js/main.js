@@ -56,7 +56,7 @@
   function goTo(hash) {
     var el = hash === '#top' ? null : $(hash); if (hash !== '#top' && !el) return;
     var y = el ? docTop(el) : 0;
-    var hd = el && el.querySelector('h1,h2');
+    var hd = el && (el.matches('h1,h2,h3') ? el : el.querySelector('h1,h2'));  // the target can be a heading itself (#channels)
     if (hd) { var room = $('.top').getBoundingClientRect().bottom + 16, gap = docTop(hd) - y; if (gap < room) y = Math.max(0, y - (room - gap)); }
     if (lenis) lenis.scrollTo(y, { duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 4); } }); else scrollTo({ top: y });
     if (el) { if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
@@ -189,6 +189,8 @@
   });
   function pickSwatch(s, b) {
     $$('.sw').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    var hint = doc.createElement('span'); hint.className = 't'; hint.setAttribute('data-en', 'Press a colour again to copy its code.'); hint.setAttribute('data-ar', 'اضغط على اللون مرة أخرى لنسخ رمزه.');
+    hint.textContent = hint.getAttribute('data-' + lang); plateNote.textContent = ''; plateNote.appendChild(hint);
     var r = jk1.getBoundingClientRect(), br = b.getBoundingClientRect();
     var layer = doc.createElement('i'); layer.style.background = s.tint;
     layer.style.setProperty('--x', ((br.left + br.width / 2 - r.left) / r.width * 100).toFixed(1) + '%');
@@ -305,7 +307,7 @@
     lens.addEventListener('pointerup', touchEnd); lens.addEventListener('pointercancel', touchEnd);
     $('#lensToggle').addEventListener('click', function () {
       all = !all; this.setAttribute('aria-pressed', String(all)); this.classList.toggle('on', all); set('50%', '50%', all ? '150%' : '0%');
-      var t = $('.t', this); t.setAttribute('data-en', all ? 'Back to black and white' : 'Show it all in colour'); t.setAttribute('data-ar', all ? 'عودة إلى الأبيض والأسود' : 'اعرض الإطار بالألوان'); t.textContent = t.getAttribute('data-' + lang);
+      var t = $('.t', this); t.setAttribute('data-en', all ? 'Back to black and white' : 'Show it all in colour'); t.setAttribute('data-ar', all ? 'أعِد الإطار إلى الأبيض والأسود' : 'اعرض الإطار بالألوان'); t.textContent = t.getAttribute('data-' + lang);
     });
   })();
 
@@ -336,7 +338,7 @@
     function sync() { if (Math.abs(a.currentTime - b.currentTime) > 0.08) b.currentTime = a.currentTime; }
     a.addEventListener('timeupdate', sync); a.addEventListener('seeked', sync);
     function start() { MM.play(a); MM.play(b); } function stop() { MM.stop(a); MM.stop(b); }
-    function label() { var t = $('.t', btn); t.setAttribute('data-en', on ? 'Pause' : 'Play'); t.setAttribute('data-ar', on ? 'إيقاف' : 'تشغيل'); t.textContent = t.getAttribute('data-' + lang); btn.setAttribute('aria-pressed', String(on)); }
+    function label() { var t = $('.t', btn); t.setAttribute('data-en', on ? 'Pause' : 'Play'); t.setAttribute('data-ar', on ? 'إيقاف مؤقت' : 'تشغيل'); t.textContent = t.getAttribute('data-' + lang); btn.setAttribute('aria-pressed', String(on)); }
     btn.addEventListener('click', function () { on = !on; on ? start() : stop(); label(); }); label();
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) { MM.load(a); MM.load(b); if (on) start(); } else stop(); }, { threshold: 0.35 }).observe(vc);
   })();
@@ -461,12 +463,14 @@
   function playerFill() {
     var f = PL.list[PL.i]; PL.v.pause(); PL.v.poster = f.poster; PL.v.src = (lang === 'ar' && f.src_ar) || f.src; PL.v.load();
     PL.el.classList.toggle('vertical', !!f.vert);
-    $('#pTitle').textContent = f[lang]; $('#pMeta').textContent = f['kind_' + lang] + ' · ' + mmss(f.dur);
+    $('#pTitle').textContent = f[lang]; /* the kind is isolated (FSI/PDI) so a Latin name at its end cannot pull the time into its run in Arabic; non-breaking spaces keep the time from wrapping alone */
+    $('#pMeta').textContent = '⁨' + f['kind_' + lang] + '⁩ · ' + mmss(f.dur);
     $('#pCount').textContent = (PL.i + 1) + ' / ' + PL.list.length;
     PL.el.setAttribute('aria-label', T('Film player: ', 'مشغّل الأفلام: ') + f[lang]);
   }
   function openPlayer(i) {
     PL.i = Math.max(0, i); PL.last = doc.activeElement;
+    clearTimeout(PL.closeT); PL.closeT = null;
     MM.playing.slice().forEach(function (v) { MM.stop(v); });
     PL.el.hidden = false; requestAnimationFrame(function () { PL.el.classList.add('open'); });
     if (lenis) lenis.stop(); else root.style.overflow = 'hidden';
@@ -475,11 +479,13 @@
   }
   function closePlayer() {
     if (PL.el.hidden) return; PL.v.pause(); PL.el.classList.remove('open');
-    setTimeout(function () { PL.el.hidden = true; PL.v.removeAttribute('src'); PL.v.load(); if (lenis) lenis.start(); else root.style.overflow = ''; if (PL.last && PL.last.focus) PL.last.focus({ preventScroll: true }); }, reduce ? 0 : 350);
+    clearTimeout(PL.closeT);
+    PL.closeT = setTimeout(function () { PL.closeT = null; PL.el.hidden = true; PL.v.removeAttribute('src'); PL.v.load(); if (lenis) lenis.start(); else root.style.overflow = ''; if (PL.last && PL.last.focus) PL.last.focus({ preventScroll: true }); }, reduce ? 0 : 350);
   }
   $('#pClose').addEventListener('click', closePlayer);
-  $('#pPrev').addEventListener('click', function () { PL.i = (PL.i - 1 + PL.list.length) % PL.list.length; playerFill(); });
-  $('#pNext').addEventListener('click', function () { PL.i = (PL.i + 1) % PL.list.length; playerFill(); });
+  function playerStep(d) { PL.i = (PL.i + d + PL.list.length) % PL.list.length; playerFill(); var go = PL.v.play(); if (go && go.catch) go.catch(function () {}); }
+  $('#pPrev').addEventListener('click', function () { playerStep(-1); });
+  $('#pNext').addEventListener('click', function () { playerStep(1); });
   $$('[data-pclose]').forEach(function (n) { n.addEventListener('click', closePlayer); });
 
   var V = { el: $('#viewer'), box: $('#vBox'), list: [], i: 0, open: false, last: null };
@@ -607,7 +613,7 @@
     function state() {
       tl.classList.toggle('is-playing', !vid.paused);
       $('#crPlayer').classList.toggle('on', !vid.paused || vid.currentTime > 0);
-      pp.setAttribute('aria-label', vid.paused ? T('Play', 'تشغيل') : T('Pause', 'إيقاف'));
+      pp.setAttribute('aria-label', vid.paused ? T('Play', 'تشغيل') : T('Pause', 'إيقاف مؤقت'));
       if (!vid.paused && !raf) raf = requestAnimationFrame(loop);
     }
     function play() { vid.muted = false; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
@@ -821,7 +827,8 @@
     colourStory(y); trailUpdate(y);
     var mid = y + vh * .5;
     if (vw < 641 && lastY >= 0) { if (y > lastY + 2) stickyUp = false; else if (y < lastY - 2) stickyUp = true; } else if (vw >= 641) stickyUp = true;
-    sticky.classList.toggle('show', stickyUp && y > M.hero.top + M.hero.h - vh * .6 && !(mid > M.startTop - vh * .2 && mid < M.startBottom) && y + vh < M.footTop + vh * .4);
+    var stShow = stickyUp && y > M.hero.top + M.hero.h - vh * .6 && !(mid > M.startTop - vh * .2 && mid < M.startBottom) && y + vh < M.footTop + vh * .4;
+    if (stShow !== sticky._on) { sticky._on = stShow; sticky.classList.toggle('show', stShow); sticky.tabIndex = stShow ? 0 : -1; sticky.setAttribute('aria-hidden', String(!stShow)); }
   }
 
   var tilt = { x: 0, y: 0, tx: 0, ty: 0 };

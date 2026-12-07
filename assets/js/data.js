@@ -40,7 +40,7 @@ window.SITE_DATA = (function () {
     omar: {
       cast: [
         { full: C + 'omar-elder-full.webp', face: C + 'omar-elder-face.webp', en: 'The elder', ar: 'الشيخ' },
-        { full: C + 'omar-wanderer-full.webp', face: C + 'omar-wanderer-face.webp', en: 'The wanderer', ar: 'الجوّال' },
+        { full: C + 'omar-wanderer-full.webp', face: C + 'omar-wanderer-face.webp', en: 'The wanderer', ar: 'الرحّال' },
         { fem: true, full: C + 'omar-woman-full.webp', face: C + 'omar-woman-face.webp', en: 'The caller', ar: 'المنادية' }
       ],
       main: [
@@ -74,21 +74,21 @@ window.SITE_DATA = (function () {
     films: [
       { wide: true, src: 'assets/films/exchange-house-ad.mp4', poster: 'assets/films/posters/exchange-house-ad.jpg', dur: 97, en: 'Desert, a falcon, a case', ar: 'صحراء وصقر وحقيبة', kind_en: 'Brand film · exchange house', kind_ar: 'فيلم إعلاني · شركة صرافة' },
       { src: 'assets/films/map-film.mp4', poster: 'assets/films/posters/map-film.jpg', dur: 45, en: 'The map', ar: 'الخريطة', kind_en: 'Short film · geography forum', kind_ar: 'فيلم قصير · ملتقى جغرافيا' },
-      { src: 'assets/films/tailor-film-en.mp4', src_ar: 'assets/films/tailor-film-ar.mp4', poster: 'assets/films/posters/tailor-film.jpg', dur: 36, en: 'The tailor', ar: 'الخيّاط', kind_en: 'Brand film · made for Split', kind_ar: 'فيلم علامة · لمنصة Split' },
-      { src: 'assets/films/home-cooking-ad.mp4', poster: 'assets/films/posters/home-cooking-ad.jpg', dur: 17, en: 'Mbakbaka', ar: 'المبكبكة', kind_en: 'Food ad · concept', kind_ar: 'إعلان طبخ · تصوّري' },
+      { src: 'assets/films/tailor-film-en.mp4', src_ar: 'assets/films/tailor-film-ar.mp4', poster: 'assets/films/posters/tailor-film.jpg', dur: 36, en: 'The tailor', ar: 'الخيّاط', kind_en: 'Brand film · made for Split', kind_ar: 'فيلم علامة تجارية · منصة Split' },
+      { src: 'assets/films/home-cooking-ad.mp4', poster: 'assets/films/posters/home-cooking-ad.jpg', dur: 16, en: 'Mbakbaka', ar: 'المبكبكة', kind_en: 'Food ad · concept', kind_ar: 'إعلان طبخ · تصوّري' },
       { src: 'assets/films/car-review-reel.mp4', poster: 'assets/films/posters/car-review-reel.jpg', dur: 34, vert: true, pos: '50% 44%', en: 'Hellcat', ar: 'هيلكات', kind_en: 'Car reel · concept', kind_ar: 'ريل سيارة · تصوّري' },
-      { src: 'assets/films/bus-film-short.mp4', poster: 'assets/films/posters/bus-film-short.jpg', dur: 113, en: 'Black and white, then colour', ar: 'بالأبيض والأسود، ثم بالألوان', kind_en: 'Heritage film · short cut', kind_ar: 'فيلم تراثي · النسخة القصيرة' },
-      { src: 'assets/films/clinic-documentary.mp4', poster: 'assets/films/posters/clinic-documentary.jpg', dur: 208, en: 'From one room to a clinic', ar: 'من غرفة واحدة إلى مركز طبي', kind_en: 'Heritage film · documentary', kind_ar: 'فيلم تراثي · وثائقي' },
+      { src: 'assets/films/bus-film-short.mp4', poster: 'assets/films/posters/bus-film-short.jpg', dur: 112, en: 'Black and white, then colour', ar: 'بالأبيض والأسود، ثم بالألوان', kind_en: 'Heritage film · short cut', kind_ar: 'فيلم تراثي · النسخة القصيرة' },
+      { src: 'assets/films/clinic-documentary.mp4', poster: 'assets/films/posters/clinic-documentary.jpg', dur: 207, en: 'From one room to a clinic', ar: 'من غرفة واحدة إلى مركز طبي', kind_en: 'Heritage film · documentary', kind_ar: 'فيلم تراثي · وثائقي' },
       { src: 'assets/films/juice-reel-1.mp4', poster: 'assets/films/posters/juice-reel-1.jpg', dur: 15, vert: true, pos: '50% 50%', en: 'Cups that float', ar: 'أكواب تطفو', kind_en: 'Product film · juice brand', kind_ar: 'فيلم منتج · علامة عصائر' },
       { src: 'assets/films/airline-concept-ad.mp4', poster: 'assets/films/posters/airline-concept-ad.jpg', dur: 56, en: 'Cabin, wing, tail', ar: 'مقصورة وجناح وذيل', kind_en: 'Concept ad · airline', kind_ar: 'إعلان تصوّري · طيران' },
       { src: 'assets/films/jacket-reel-web.mp4', poster: 'assets/films/posters/jacket-reel-web.jpg', dur: 19, vert: true, pos: '50% 46%', en: 'The jacket', ar: 'السترة', kind_en: 'Product film · own project', kind_ar: 'فيلم منتج · مشروع شخصي' },
-      { group: 'edit', src: 'assets/films/edit-trade-fair.mp4', poster: 'assets/films/posters/edit-trade-fair.jpg', dur: 59, vert: true, en: 'The fair, at speed', ar: 'المعرض بإيقاع سريع', kind_en: 'Event reel · trade fair', kind_ar: 'ريل فعالية · معرض تجاري' },
+      { group: 'edit', src: 'assets/films/edit-trade-fair.mp4', poster: 'assets/films/posters/edit-trade-fair.jpg', dur: 58, vert: true, en: 'The fair, at speed', ar: 'المعرض بإيقاع سريع', kind_en: 'Event reel · trade fair', kind_ar: 'ريل فعالية · معرض تجاري' },
       { group: 'edit', src: 'assets/films/edit-economic-forum.mp4', poster: 'assets/films/posters/edit-economic-forum.jpg', dur: 168, vert: true, en: 'The economic forum', ar: 'المنتدى الاقتصادي', kind_en: 'Event promo · economic forum', kind_ar: 'برومو فعالية · منتدى اقتصادي' },
       { group: 'edit', src: 'assets/films/edit-insurance-event.mp4', poster: 'assets/films/posters/edit-insurance-event.jpg', dur: 60, vert: true, en: 'Cybersecurity day', ar: 'يوم الأمن السيبراني', kind_en: 'Event ad · insurance company', kind_ar: 'إعلان فعالية · شركة تأمين' },
       { group: 'edit', src: 'assets/films/edit-car-review.mp4', poster: 'assets/films/posters/edit-car-review.jpg', dur: 85, vert: true, en: 'The Patrol', ar: 'الباترول', kind_en: 'Car review · showroom', kind_ar: 'مراجعة سيارة · معرض سيارات' },
-      { group: 'motion', src: 'assets/films/pos-saas-film.mp4', poster: 'assets/films/posters/pos-saas-film.jpg', dur: 34, en: 'One step ahead', ar: 'يسبقك بخطوة', kind_en: 'Software film · pharmacy POS', kind_ar: 'فيلم برنامج · نقاط بيع للصيدليات' },
-      { group: 'motion', src: 'assets/films/pizza-collage.mp4', poster: 'assets/films/posters/pizza-collage.jpg', dur: 20, en: 'The circle', ar: 'الدايرة', kind_en: 'Paper-collage ad · concept', kind_ar: 'إعلان كولاج ورقي · تصوّري' },
-      { group: 'motion', src: 'assets/films/energy-drink-motion.mp4', poster: 'assets/films/posters/energy-drink-motion.jpg', dur: 21, vert: true, pos: '50% 62%', en: 'Hyper motion', ar: 'هايبر موشن', kind_en: 'Product spot · concept', kind_ar: 'إعلان منتج · تصوّري' },
+      { group: 'motion', src: 'assets/films/pos-saas-film.mp4', poster: 'assets/films/posters/pos-saas-film.jpg', dur: 33, en: 'One step ahead', ar: 'يسبقك بخطوة', kind_en: 'Software film · pharmacy POS', kind_ar: 'فيلم تطبيق · نقاط بيع للصيدليات' },
+      { group: 'motion', src: 'assets/films/pizza-collage.mp4', poster: 'assets/films/posters/pizza-collage.jpg', dur: 19, en: 'The circle', ar: 'الدايرة', kind_en: 'Paper-collage ad · concept', kind_ar: 'إعلان كولاج ورقي · تصوّري' },
+      { group: 'motion', src: 'assets/films/energy-drink-motion.mp4', poster: 'assets/films/posters/energy-drink-motion.jpg', dur: 20, vert: true, pos: '50% 62%', en: 'Hyper motion', ar: 'هايبر موشن', kind_en: 'Product spot · concept', kind_ar: 'إعلان منتج · تصوّري' },
       { group: 'motion', src: 'assets/films/perfume-film.mp4', poster: 'assets/films/posters/perfume-film.jpg', dur: 15, en: 'The bottle', ar: 'القنينة', kind_en: 'Perfume film · concept', kind_ar: 'فيلم عطر · تصوّري' }
     ],
 
